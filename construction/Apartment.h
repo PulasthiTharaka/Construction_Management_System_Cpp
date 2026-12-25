@@ -3,9 +3,9 @@
 class Apartment : public Project
 {
 protected:
-	int ApartmentType;
-	double ApartmentPrice;
-	double ApartmentOfferRate;
+	int ApartmentType = 0;
+	double ApartmentPrice = 0;
+	double ApartmentOfferRate = 0;
 
 
 

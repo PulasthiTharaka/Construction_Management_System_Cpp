@@ -1,19 +1,18 @@
-#include "ProjectManager.h"
-#include <iostream>
-
 #pragma once
+
+class ProjectManager;
 
 class Invoice
 {
 private:
 
 	double Amount;
-	ProjectManager* pm1;
+	ProjectManager* pm1 = nullptr;
 
 public:
 
 	void invoice(ProjectManager* pm2);
-	Invoice(int amount);
+	Invoice(double amount);
 	void PrintHouseAmount();
 	void PrintApartmentAmount();
 	void PrintBuildingAmount();

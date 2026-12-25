@@ -1,23 +1,21 @@
 #pragma once
-#include "Projects.h"
-#include"Invoice.h"
-#include "Form.h"
 #define SIZE1 10
 #define SIZE2 10
 #define SIZE3 10
 
-#include<iostream>
-#include <string>
+class Project;
+class Invoice;
+class Form;
 
 class ProjectManager
 {
 private:
-	Project* P[SIZE1];
-	Invoice* I[SIZE2];
-	Form* F[SIZE3];
+	Project* P[SIZE1] = {};
+	Invoice* I[SIZE2] = {};
+	Form* F[SIZE3] = {};
 
-	int giveID;
-	char giveName[20];
+	int giveID = 0;
+	char giveName[20] = "";
 public:
 
 	void GiveName(char name[]);

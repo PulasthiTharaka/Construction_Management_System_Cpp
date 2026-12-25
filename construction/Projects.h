@@ -1,15 +1,13 @@
 #pragma once
-#include "ProjectManager.h"
-#include "House.h"
-#include "Building.h"
-#include "Apartment.h"
-#include "Roads.h"
+
+class ProjectManager;
+
 class Project
 {
 protected:
-	char ProjectName[50];
-	int ProjectID;
-	ProjectManager* PM;
+	char ProjectName[50] = "";
+	int ProjectID = 0;
+	ProjectManager* PM = nullptr;
 
 public:
 	void ProjectDetails();

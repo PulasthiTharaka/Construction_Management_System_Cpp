@@ -3,9 +3,9 @@
 class Road : public Project
 {
 protected:
-	int RoadType;
-	double PricePer_01km;
-	double NoOfKm;
+	int RoadType = 0;
+	double PricePer_01km = 0;
+	double NoOfKm = 0;
 
 
 

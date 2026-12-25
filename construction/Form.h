@@ -1,6 +1,7 @@
 #pragma once
-#include "Customer.h"
-#include "ProjectManager.h"
+
+class ProjectManager;
+
 class Form
 {
 private:
@@ -9,8 +10,8 @@ private:
 	char CITY[20];
 	char Model[20];
 	int number;
-	char nic[12];
-	ProjectManager* pm10;
+	char nic[13];
+	ProjectManager* pm10 = nullptr;
 
 public:
 

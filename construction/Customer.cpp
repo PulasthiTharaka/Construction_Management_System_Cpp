@@ -1,5 +1,6 @@
 #include<iostream>
 #include "Customer.h"
+#include "InputHelper.h"
 using namespace std;
 
 
@@ -11,7 +12,7 @@ void Customer::StoreCustomerDetails()
 	cout << endl;
 	cout << "---------------------------------" << endl;
 	cout << "Input Customer Name:";
-	cin >> CustomerName;
+	ReadWord(CustomerName);
 	cout << endl;
 	cout << "Input Customer NIC:";
 	cin >> CustomerNIC;
@@ -20,13 +21,13 @@ void Customer::StoreCustomerDetails()
 	cin >> MobileNumber;
 	cout << endl;
 	cout << "Input City:";
-	cin >> City;
+	ReadWord(City);
 	cout << endl;
 	cout << "Input Project Model:";
-	cin >> ProjectModel;
+	ReadWord(ProjectModel);
 	cout << endl;
 	cout << "Input Project Location:";
-	cin >> ProjectLocation;
+	ReadWord(ProjectLocation);
 	cout << endl;
 
 }

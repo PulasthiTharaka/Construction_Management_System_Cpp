@@ -47,6 +47,9 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="InputHelper.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="House.h">
       <Filter>Header Files</Filter>
     </ClInclude>

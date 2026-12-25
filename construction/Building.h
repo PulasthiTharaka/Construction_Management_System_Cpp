@@ -3,9 +3,9 @@
 class Building : public Project
 {
 protected:
-	int BuildingType;
-	double BuildingPrice;
-	double BuildingOfferRate;
+	int BuildingType = 0;
+	double BuildingPrice = 0;
+	double BuildingOfferRate = 0;
 
 
 

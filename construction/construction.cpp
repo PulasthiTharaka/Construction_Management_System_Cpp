@@ -1,5 +1,4 @@
 #include<iostream>
-#include "Customer.h"
 #include "Projects.h"
 #include "House.h"
 #include "Building.h"
@@ -7,17 +6,17 @@
 #include "Roads.h"
 #include "Invoice.h"
 #include "Form.h"
-#include "ProjectManager.h"
-#include<cstring>
-#include<string.h>
-#include<iomanip>
+#include "InputHelper.h"
 
 using namespace std;
 int main()
 {
-	int Type, BType, AType, HType, RType;
+	int Type = 0, BType = 0, AType = 0, HType = 0, RType = 0;
 
-	Customer c1;
+	// Set when a valid design is chosen, then used for the invoice.
+	bool ValidSelection = false;
+	double NetAmount = 0;
+
 	Project p1;
 	
 
@@ -26,33 +25,33 @@ int main()
 	char City[20];
 	char ProjectLocation[20];
 	char ProjectModel[20];
-	char CustomerNIC[12];
-	int MobileNumber;
+	char CustomerNIC[13];
+	int MobileNumber = 0;
 
 	cout << endl;
 	cout << endl;
 	cout << "---------------------------------" << endl;
 	cout << "Input Customer Name:";
-	cin >> CustomerName;
+	ReadWord(CustomerName);
 	cout << endl;
 	cout << "Input Customer NIC:";
-	cin >> CustomerNIC;
+	ReadWord(CustomerNIC);
 	cout << endl;
 	cout << "Input Mobile Number:";
 	cin >> MobileNumber;
 	cout << endl;
 	cout << "Input City:";
-	cin >> City;
+	ReadWord(City);
 	cout << endl;
 	cout << "Input Project Model:";
-	cin >> ProjectModel;
+	ReadWord(ProjectModel);
 	cout << endl;
 	cout << "Input Project Location:";
-	cin >> ProjectLocation;
+	ReadWord(ProjectLocation);
 	
 	 
 
-	Form* f1 = new Form(CustomerName, CustomerNIC, MobileNumber, City, ProjectModel, ProjectLocation);
+	Form f1(CustomerName, CustomerNIC, MobileNumber, City, ProjectModel, ProjectLocation);
 
 	p1.ProjectDetails();
 
@@ -68,10 +67,10 @@ int main()
 		
 
 		cout << "----------------------------------------------------------------------------------------------" << endl;
-		cout << " House Type Number            House Type                   price            Ofers" << endl;
+		cout << " House Type Number            House Type                   price            Offers" << endl;
 		cout << "----------------------      -------------                ---------        ---------" << endl;
 		cout << "        1                     House Design 1            Rs.10000000.00       2%" << endl;
-		cout << "        2                     House Design 2            Rs.20000000.00		  3%" << endl;
+		cout << "        2                     House Design 2            Rs.20000000.00       3%" << endl;
 		cout << "        3                     House Design 3            Rs.30000000.00       5%" << endl;
 		cout << "----------------------------------------------------------------------------------------------" << endl;
 
@@ -91,10 +90,12 @@ int main()
 			cout << endl;
 			cout << endl;
 			cout << endl;
-			f1->displayCDetails();
+			f1.displayCDetails();
 			p1.DisplayProjectDetails();
 			cout << "Project Type : " << Type << endl;
 			h1.printHdetails();
+			NetAmount = h1.Calc_hNetAmount();
+			ValidSelection = true;
 		}
 		else if (HType == 2)
 		{
@@ -105,10 +106,12 @@ int main()
 			cout << endl;
 			cout << endl;
 			cout << endl;
-			f1->displayCDetails();
+			f1.displayCDetails();
 			p1.DisplayProjectDetails();
 			cout << "Project Type : " << Type << endl;
 			h2.printHdetails();
+			NetAmount = h2.Calc_hNetAmount();
+			ValidSelection = true;
 		}
 		else if (HType == 3)
 		{
@@ -119,10 +122,12 @@ int main()
 			cout << endl;
 			cout << endl;
 			cout << endl;
-			f1->displayCDetails();
+			f1.displayCDetails();
 			p1.DisplayProjectDetails();
 			cout << "Project Type : " << Type << endl;
 			h3.printHdetails();
+			NetAmount = h3.Calc_hNetAmount();
+			ValidSelection = true;
 		}
 		else
 		{
@@ -160,10 +165,12 @@ int main()
 			cout << endl;
 			cout << endl;
 			cout << endl;
-			f1->displayCDetails();
+			f1.displayCDetails();
 			p1.DisplayProjectDetails();
 			cout << "Project Type : " << Type << endl;
 			B1.printBdetails();
+			NetAmount = B1.Calc_bNetAmount();
+			ValidSelection = true;
 		}
 		else if (BType == 2)
 		{
@@ -174,10 +181,12 @@ int main()
 			cout << endl;
 			cout << endl;
 			cout << endl;
-			f1->displayCDetails();
+			f1.displayCDetails();
 			p1.DisplayProjectDetails();
 			cout << "Project Type : " << Type << endl;
 			h2.printBdetails();
+			NetAmount = h2.Calc_bNetAmount();
+			ValidSelection = true;
 		}
 		else if (BType == 3)
 		{
@@ -188,10 +197,12 @@ int main()
 			cout << endl;
 			cout << endl;
 			cout << endl;
-			f1->displayCDetails();
+			f1.displayCDetails();
 			p1.DisplayProjectDetails();
 			cout << "Project Type : " << Type << endl;
 			h3.printBdetails();
+			NetAmount = h3.Calc_bNetAmount();
+			ValidSelection = true;
 		}
 		else
 		{
@@ -206,7 +217,7 @@ int main()
 	{
 
 		cout << "--------------------------------------------------------------------------------------------" << endl;
-		cout << " Aparment Type Number          Apartment Type             Price              Offers" << endl;
+		cout << " Apartment Type Number         Apartment Type             Price              Offers" << endl;
 		cout << "----------------------         -------------            ---------           ---------" << endl;
 		cout << "        1                      Apartment Design 1      Rs. 80000000.00         5%" << endl;
 		cout << "        2                      Apartment Design 2      Rs. 90000000.00         8%" << endl;
@@ -228,10 +239,12 @@ int main()
 			cout << endl;
 			cout << endl;
 			cout << endl;
-			f1->displayCDetails();
+			f1.displayCDetails();
 			p1.DisplayProjectDetails();
 			cout << "Project Type : " << Type << endl;
 			a1.printAdetails();
+			NetAmount = a1.Calc_aNetAmount();
+			ValidSelection = true;
 		}
 		else if (AType == 2)
 		{
@@ -242,10 +255,12 @@ int main()
 			cout << endl;
 			cout << endl;
 			cout << endl;
-			f1->displayCDetails();
+			f1.displayCDetails();
 			p1.DisplayProjectDetails();
 			cout << "Project Type : " << Type << endl;
 			a2.printAdetails();
+			NetAmount = a2.Calc_aNetAmount();
+			ValidSelection = true;
 		}
 		else if (AType == 3)
 		{
@@ -256,10 +271,12 @@ int main()
 			cout << endl;
 			cout << endl;
 			cout << endl;
-			f1->displayCDetails();
+			f1.displayCDetails();
 			p1.DisplayProjectDetails();
 			cout << "Project Type : " << Type << endl;
 			a3.printAdetails();
+			NetAmount = a3.Calc_aNetAmount();
+			ValidSelection = true;
 		}
 		else
 		{
@@ -286,7 +303,7 @@ int main()
 		cout << endl;
 		
 
-		double km;
+		double km = 0;
 		cout << "Input No of Km:";
 		cin >> km;
 		cout << endl;
@@ -302,10 +319,12 @@ int main()
 			cout << endl;
 			cout << endl;
 			cout << endl;
-			f1->displayCDetails();
+			f1.displayCDetails();
 			p1.DisplayProjectDetails();
 			cout << "Project Type : " << Type << endl;
 			r1.printRdetails();
+			NetAmount = r1.Calc_rNetAmount();
+			ValidSelection = true;
 		}
 		else if (RType == 2)
 		{
@@ -316,10 +335,12 @@ int main()
 			cout << endl;
 			cout << endl;
 			cout << endl;
-			f1->displayCDetails();
+			f1.displayCDetails();
 			p1.DisplayProjectDetails();
 			cout << "Project Type : " << Type << endl;
 			r2.printRdetails();
+			NetAmount = r2.Calc_rNetAmount();
+			ValidSelection = true;
 		}
 		else if (RType == 3)
 		{
@@ -330,10 +351,12 @@ int main()
 			cout << endl;
 			cout << endl;
 			cout << endl;
-			f1->displayCDetails();
+			f1.displayCDetails();
 			p1.DisplayProjectDetails();
 			cout << "Project Type : " << Type << endl;
 			r3.printRdetails();
+			NetAmount = r3.Calc_rNetAmount();
+			ValidSelection = true;
 		}
 		else if (RType == 4)
 		{
@@ -344,10 +367,12 @@ int main()
 			cout << endl;
 			cout << endl;
 			cout << endl;
-			f1->displayCDetails();
+			f1.displayCDetails();
 			p1.DisplayProjectDetails();
 			cout << "Project Type : " << Type << endl;
 			r4.printRdetails();
+			NetAmount = r4.Calc_rNetAmount();
+			ValidSelection = true;
 		}
 		else
 		{
@@ -369,43 +394,27 @@ int main()
 
 	cout << endl;
 
-	
-	
-	if (Type == 1)
+	if (ValidSelection)
 	{
-		
-			House h;
-			double H =h.Calc_hNetAmount();
-			Invoice* I1 = new Invoice(H);
+		Invoice Inv(NetAmount);
 
-			I1->PrintHouseAmount();
-		
-	}
-	else if (Type == 2)
-	{
-			Building b;
-			double B=b.Calc_bNetAmount();
-			Invoice* I2 = new Invoice(B);
-
-			I2->PrintBuildingAmount();
-
-	}
-	else if (Type == 3)
-	{	
-			Apartment a;
-			double A = a.Calc_aNetAmount();
-			Invoice* I3 = new Invoice(A);
-			I3->PrintApartmentAmount();
-	}
-	else
-	{
-			Road r;
-			double R = r.Calc_rNetAmount();
-			Invoice* I3 = new Invoice(R);
-			I3->PrintRoadAmount();
+		if (Type == 1)
+		{
+			Inv.PrintHouseAmount();
+		}
+		else if (Type == 2)
+		{
+			Inv.PrintBuildingAmount();
+		}
+		else if (Type == 3)
+		{
+			Inv.PrintApartmentAmount();
+		}
+		else
+		{
+			Inv.PrintRoadAmount();
+		}
 	}
 
+	return 0;
 }
-
-
-

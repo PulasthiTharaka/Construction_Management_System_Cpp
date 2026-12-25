@@ -1,6 +1,7 @@
 #include<iostream>
 #include<string>
 #include "Projects.h"
+#include "InputHelper.h"
 using namespace std;
 
 
@@ -8,7 +9,7 @@ void Project::ProjectDetails()
 {
 	cout << endl;
 	cout << "Input Project Name : ";
-	cin >> ProjectName;
+	ReadWord(ProjectName);
 	cout << endl;
 	cout << "Input Project ID : ";
 	cin >> ProjectID;

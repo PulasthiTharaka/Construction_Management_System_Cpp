@@ -1,13 +1,7 @@
 #include "Invoice.h"
-#include "ProjectManager.h"
 #include <iostream>
-#include "House.h"
-#include "Building.h"
-#include "Apartment.h"
-#include "Roads.h"
 #include<iomanip>
 
-#pragma once
 using namespace std;
 
 void Invoice::invoice(ProjectManager* pm2)
@@ -15,7 +9,7 @@ void Invoice::invoice(ProjectManager* pm2)
 	pm1 = pm2;
 }
 
-Invoice::Invoice(int amount)
+Invoice::Invoice(double amount)
 {
 	Amount = amount;
 }

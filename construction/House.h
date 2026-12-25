@@ -4,9 +4,9 @@
 class House : public Project
 {
 protected:
-	int HouseType;
-	double HousePrice;
-	double HouseOfferRate;
+	int HouseType = 0;
+	double HousePrice = 0;
+	double HouseOfferRate = 0;
 
 
 
