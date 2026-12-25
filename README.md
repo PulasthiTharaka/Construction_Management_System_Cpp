@@ -1,5 +1,6 @@
 # Construction Management System (C++)
 
+![Year](https://img.shields.io/badge/Built%20in-2020-2E8B57?style=flat-square)
 ![C++](https://img.shields.io/badge/C%2B%2B-14-00599C?style=flat-square&logo=cplusplus&logoColor=white)
 ![OOP](https://img.shields.io/badge/Paradigm-OOP-6A5ACD?style=flat-square)
 ![Visual Studio](https://img.shields.io/badge/Visual%20Studio-2019-5C2D91?style=flat-square)
