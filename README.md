@@ -6,6 +6,8 @@
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square)
 ![Console App](https://img.shields.io/badge/App-Console-333333?style=flat-square)
 
+> **Built in 2020** | SLIIT Year 1 Semester 2 group project | Archived university work, tidied up in 2026
+
 A console application that takes a customer's details, lets them choose a construction project and design, applies the matching offer rate, and prints the project details with the net amount payable.
 
 Built as a group project for **Object Oriented Concepts (IT1050)**, Year 1 Semester 2 at **SLIIT**, in 2020.
