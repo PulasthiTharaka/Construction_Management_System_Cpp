@@ -71,6 +71,10 @@ Other limitations:
 - Nothing is saved; each run handles one project
 - Text inputs must be a single word, so use `Two_Storey` rather than `Two Storey`
 
+## Tech stack
+
+C++14 · Visual Studio 2019 (`v142` toolset) · Windows console
+
 ## Build and run
 
 **Requirements:** Windows and Visual Studio 2019 or later with the *Desktop development with C++* workload. The project uses the `v142` toolset; newer versions of Visual Studio may offer to retarget it.
